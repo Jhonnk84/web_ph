@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel del residente | PH La Milagrosa</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <div class="sidebar-backdrop"></div>
+
+    <aside class="sidebar">
+      <a class="brand" href="index.html">
+        <span class="brand__mark">LM</span>
+        <span class="brand__text"><strong>La Milagrosa</strong><small>Residente</small></span>
+      </a>
+
+      <nav class="sidebar__nav" aria-label="Secciones del panel">
+        <button data-panel="resumen" data-title="Resumen">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>
+          Resumen
+        </button>
+        <button data-panel="pagos" data-title="Mi cartera">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/></svg>
+          Mi cartera
+        </button>
+        <button data-panel="reservas" data-title="Reservas de zonas comunes">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4m8-4v4M3 10h18"/></svg>
+          Reservas
+        </button>
+        <button data-panel="anuncios" data-title="Cartelera">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 11 21 4l-3 16-7-4-4 4Z"/></svg>
+          Cartelera
+        </button>
+        <button data-panel="pqrs" data-title="Mis PQRS">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></svg>
+          PQRS
+        </button>
+        <button data-panel="historial" data-title="Historial de accesos">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          Historial
+        </button>
+        <button data-panel="perfil" data-title="Mi perfil">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+          Mi perfil
+        </button>
+      </nav>
+
+      <div class="sidebar__foot">
+        <button class="btn btn--ghost btn--block" data-theme-toggle-wrapper type="button" onclick="document.querySelector('[data-theme-toggle]').click()">Cambiar tema</button>
+        <button class="btn btn--danger btn--block" data-logout type="button">Cerrar sesión</button>
+      </div>
+    </aside>
+
+    <div class="app__main">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" data-menu-toggle aria-label="Abrir menú">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+        <div class="topbar__title">
+          <span data-panel-title>Resumen</span>
+          <small id="userMeta">Cargando…</small>
+        </div>
+        <div class="topbar__actions">
+          <button class="icon-btn" data-theme-toggle></button>
+          <div class="avatar" id="userAvatar">–</div>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- Resumen -->
+        <section class="panel" data-panel-content="resumen">
+          <div class="card" style="background:linear-gradient(140deg,var(--brand-600),#0a2748);color:#fff;">
+            <h2 style="color:#fff;" id="welcome">Hola</h2>
+            <p style="color:rgba(255,255,255,.85);margin:0;" id="welcomeSub"></p>
+          </div>
+          <div class="grid grid--4" id="kpis"></div>
+          <div class="grid grid--2">
+            <div class="card">
+              <div class="section-head"><h2>Próximo pago</h2></div>
+              <div id="proximoPago"></div>
+            </div>
+            <div class="card">
+              <div class="section-head"><h2>Último anuncio</h2></div>
+              <div id="ultimoAnuncio"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Cartera -->
+        <section class="panel hidden" data-panel-content="pagos">
+          <div class="card">
+            <div class="section-head"><h2>Estado de cuenta</h2><span class="badge badge--info" id="saldoBadge"></span></div>
+            <div class="table-wrap">
+              <table class="table">
+                <thead><tr><th>Concepto</th><th>Valor</th><th>Vence</th><th>Estado</th><th></th></tr></thead>
+                <tbody id="pagosBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Reservas -->
+        <section class="panel hidden" data-panel-content="reservas">
+          <div class="grid grid--2">
+            <div class="card">
+              <h2 style="font-size:1.15rem;">Nueva reserva</h2>
+              <form id="reservaForm" class="form" novalidate>
+                <div class="field">
+                  <label for="zona">Zona común</label>
+                  <select class="select" id="zona" name="zona" required>
+                    <option value="">Selecciona una zona</option>
+                    <option>Salón social</option>
+                    <option>Zona BBQ</option>
+                    <option>Gimnasio</option>
+                    <option>Cancha múltiple</option>
+                  </select>
+                  <span class="field__error"></span>
+                </div>
+                <div class="form__row">
+                  <div class="field">
+                    <label for="fecha">Fecha</label>
+                    <input class="input" id="fecha" name="fecha" type="date" required />
+                    <span class="field__error"></span>
+                  </div>
+                  <div class="field">
+                    <label for="hora">Hora</label>
+                    <input class="input" id="hora" name="hora" type="time" required />
+                    <span class="field__error"></span>
+                  </div>
+                </div>
+                <button class="btn btn--block" type="submit">Solicitar reserva</button>
+              </form>
+            </div>
+            <div class="card">
+              <h2 style="font-size:1.15rem;">Mis reservas</h2>
+              <ul class="list" id="reservasList"></ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Cartelera -->
+        <section class="panel hidden" data-panel-content="anuncios">
+          <div class="card">
+            <div class="section-head"><h2>Anuncios de la administración</h2></div>
+            <ul class="list" id="anunciosList"></ul>
+          </div>
+        </section>
+
+        <!-- PQRS -->
+        <section class="panel hidden" data-panel-content="pqrs">
+          <div class="grid grid--2">
+            <div class="card">
+              <h2 style="font-size:1.15rem;">Radicar PQRS</h2>
+              <form id="pqrsForm" class="form" novalidate>
+                <div class="field">
+                  <label for="tipo">Tipo</label>
+                  <select class="select" id="tipo" name="tipo" required>
+                    <option value="">Selecciona</option>
+                    <option>Petición</option>
+                    <option>Queja</option>
+                    <option>Reclamo</option>
+                    <option>Sugerencia</option>
+                  </select>
+                  <span class="field__error"></span>
+                </div>
+                <div class="field">
+                  <label for="asunto">Asunto</label>
+                  <input class="input" id="asunto" name="asunto" type="text" placeholder="Resumen breve" required />
+                  <span class="field__error"></span>
+                </div>
+                <div class="field">
+                  <label for="mensaje">Detalle</label>
+                  <textarea class="textarea" id="mensaje" name="mensaje" placeholder="Describe la situación" required></textarea>
+                  <span class="field__error"></span>
+                </div>
+                <button class="btn btn--block" type="submit">Enviar</button>
+              </form>
+            </div>
+            <div class="card">
+              <h2 style="font-size:1.15rem;">Seguimiento</h2>
+              <ul class="list" id="pqrsList"></ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Historial -->
+        <section class="panel hidden" data-panel-content="historial">
+          <div class="card">
+            <div class="section-head"><h2>Historial de accesos</h2></div>
+            <div class="table-wrap">
+              <table class="table">
+                <thead><tr><th>Fecha</th><th>Resultado</th><th>Detalle</th><th>Dispositivo</th></tr></thead>
+                <tbody id="historialBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Perfil -->
+        <section class="panel hidden" data-panel-content="perfil">
+          <div class="grid grid--2">
+            <div class="card">
+              <h2 style="font-size:1.15rem;">Datos personales</h2>
+              <div id="perfilAlert" class="alert hidden" role="alert"></div>
+              <form id="perfilForm" class="form" novalidate>
+                <div class="field">
+                  <label for="pNombre">Nombre completo</label>
+                  <input class="input" id="pNombre" name="pNombre" type="text" required />
+                  <span class="field__error"></span>
+                </div>
+                <div class="field">
+                  <label for="pEmail">Correo electrónico</label>
+                  <input class="input" id="pEmail" name="pEmail" type="email" required />
+                  <span class="field__error"></span>
+                </div>
+                <div class="form__row">
+                  <div class="field">
+                    <label for="pApto">Torre y apartamento</label>
+                    <input class="input" id="pApto" name="pApto" type="text" required />
+                    <span class="field__error"></span>
+                  </div>
+                  <div class="field">
+                    <label for="pTelefono">Teléfono</label>
+                    <input class="input" id="pTelefono" name="pTelefono" type="tel" required />
+                    <span class="field__error"></span>
+                  </div>
+                </div>
+                <button class="btn btn--block" type="submit">Guardar cambios</button>
+              </form>
+            </div>
+            <div class="card">
+              <h2 style="font-size:1.15rem;">Cambiar contraseña</h2>
+              <div id="passAlert" class="alert hidden" role="alert"></div>
+              <form id="passForm" class="form" novalidate>
+                <div class="field">
+                  <label for="actual">Contraseña actual</label>
+                  <div class="field__control">
+                    <input class="input" id="actual" name="actual" type="password" required />
+                    <button type="button" class="toggle-pass" data-toggle-pass="actual"></button>
+                  </div>
+                  <span class="field__error"></span>
+                </div>
+                <div class="field">
+                  <label for="nueva">Nueva contraseña</label>
+                  <div class="field__control">
+                    <input class="input" id="nueva" name="nueva" type="password" required />
+                    <button type="button" class="toggle-pass" data-toggle-pass="nueva"></button>
+                  </div>
+                  <span class="field__hint">Mínimo 8 caracteres, con mayúscula, minúscula, número y símbolo.</span>
+                  <span class="field__error"></span>
+                </div>
+                <div class="field">
+                  <label for="nueva2">Confirmar nueva contraseña</label>
+                  <div class="field__control">
+                    <input class="input" id="nueva2" name="nueva2" type="password" required />
+                    <button type="button" class="toggle-pass" data-toggle-pass="nueva2"></button>
+                  </div>
+                  <span class="field__error"></span>
+                </div>
+                <button class="btn btn--block" type="submit">Actualizar contraseña</button>
+              </form>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

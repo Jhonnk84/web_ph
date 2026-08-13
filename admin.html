@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel de administración | PH La Milagrosa</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <div class="sidebar-backdrop"></div>
+
+    <aside class="sidebar">
+      <a class="brand" href="index.html">
+        <span class="brand__mark">LM</span>
+        <span class="brand__text"><strong>La Milagrosa</strong><small>Administración</small></span>
+      </a>
+
+      <nav class="sidebar__nav" aria-label="Secciones del panel">
+        <button data-panel="resumen" data-title="Resumen general">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>
+          Resumen
+        </button>
+        <button data-panel="residentes" data-title="Gestión de residentes">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M17 11a3 3 0 1 0 0-6m5 16a5 5 0 0 0-4-4.9"/></svg>
+          Residentes
+        </button>
+        <button data-panel="cartera" data-title="Cartera de la copropiedad">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/></svg>
+          Cartera
+        </button>
+        <button data-panel="reservas" data-title="Reservas por aprobar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4m8-4v4M3 10h18"/></svg>
+          Reservas
+        </button>
+        <button data-panel="anuncios" data-title="Cartelera y notificaciones">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 11 21 4l-3 16-7-4-4 4Z"/></svg>
+          Cartelera
+        </button>
+        <button data-panel="pqrs" data-title="PQRS de residentes">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></svg>
+          PQRS
+        </button>
+        <button data-panel="auditoria" data-title="Auditoría de accesos">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l8 4v5c0 5-3.4 8.4-8 9-4.6-.6-8-4-8-9V7Z"/><path d="m9 12 2 2 4-4"/></svg>
+          Auditoría
+        </button>
+      </nav>
+
+      <div class="sidebar__foot">
+        <button class="btn btn--ghost btn--block" type="button" onclick="document.querySelector('[data-theme-toggle]').click()">Cambiar tema</button>
+        <button class="btn btn--danger btn--block" data-logout type="button">Cerrar sesión</button>
+      </div>
+    </aside>
+
+    <div class="app__main">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" data-menu-toggle aria-label="Abrir menú">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+        <div class="topbar__title">
+          <span data-panel-title>Resumen general</span>
+          <small id="userMeta">Cargando…</small>
+        </div>
+        <div class="topbar__actions">
+          <span class="badge badge--info">Rol: Administrador</span>
+          <button class="icon-btn" data-theme-toggle></button>
+          <div class="avatar" id="userAvatar">–</div>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- Resumen -->
+        <section class="panel" data-panel-content="resumen">
+          <div class="card" style="background:linear-gradient(140deg,var(--brand-600),#0a2748);color:#fff;">
+            <h2 style="color:#fff;" id="welcome">Panel de administración</h2>
+            <p style="color:rgba(255,255,255,.85);margin:0;" id="welcomeSub"></p>
+          </div>
+          <div class="grid grid--4" id="kpis"></div>
+          <div class="grid grid--2">
+            <div class="card">
+              <div class="section-head"><h2>Pendientes de gestión</h2></div>
+              <ul class="list" id="pendientesList"></ul>
+            </div>
+            <div class="card">
+              <div class="section-head"><h2>Últimos accesos</h2></div>
+              <ul class="list" id="ultimosAccesos"></ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Residentes -->
+        <section class="panel hidden" data-panel-content="residentes">
+          <div class="card">
+            <div class="section-head">
+              <h2>Usuarios registrados</h2>
+              <input class="input" id="buscarUsuario" type="search" placeholder="Buscar por nombre, usuario o apto" style="max-width:280px;margin-left:auto;" />
+            </div>
+            <div class="table-wrap">
+              <table class="table">
+                <thead><tr><th>Nombre</th><th>Usuario</th><th>Correo</th><th>Apto</th><th>Rol</th><th>Acciones</th></tr></thead>
+                <tbody id="usuariosBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Cartera -->
+        <section class="panel hidden" data-panel-content="cartera">
+          <div class="grid grid--2">
+            <div class="card">
+              <h2 style="font-size:1.15rem;">Registrar cuota</h2>
+              <form id="cuotaForm" class="form" novalidate>
+                <div class="field">
+                  <label for="residente">Residente</label>
+                  <select class="select" id="residente" name="residente" required></select>
+                  <span class="field__error"></span>
+                </div>
+                <div class="field">
+                  <label for="concepto">Concepto</label>
+                  <input class="input" id="concepto" name="concepto" type="text" placeholder="Administración - Septiembre" required />
+                  <span class="field__error"></span>
+                </div>
+                <div class="form__row">
+                  <div class="field">
+                    <label for="valor">Valor (COP)</label>
+                    <input class="input" id="valor" name="valor" type="number" min="1000" step="1000" placeholder="385000" required />
+                    <span class="field__error"></span>
+                  </div>
+                  <div class="field">
+                    <label for="vence">Fecha de vencimiento</label>
+                    <input class="input" id="vence" name="vence" type="date" required />
+                    <span class="field__error"></span>
+                  </div>
+                </div>
+                <button class="btn btn--block" type="submit">Crear cuota</button>
+              </form>
+            </div>
+            <div class="card">
+              <div class="section-head"><h2>Cartera general</h2><span class="badge badge--warn" id="carteraTotal"></span></div>
+              <div class="table-wrap">
+                <table class="table">
+                  <thead><tr><th>Apto</th><th>Concepto</th><th>Valor</th><th>Estado</th><th></th></tr></thead>
+                  <tbody id="carteraBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Reservas -->
+        <section class="panel hidden" data-panel-content="reservas">
+          <div class="card">
+            <div class="section-head"><h2>Solicitudes de zonas comunes</h2></div>
+            <div class="table-wrap">
+              <table class="table">
+                <thead><tr><th>Apto</th><th>Zona</th><th>Fecha</th><th>Hora</th><th>Estado</th><th>Acciones</th></tr></thead>
+                <tbody id="reservasBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Cartelera -->
+        <section class="panel hidden" data-panel-content="anuncios">
+          <div class="grid grid--2">
+            <div class="card">
+              <h2 style="font-size:1.15rem;">Publicar anuncio</h2>
+              <form id="anuncioForm" class="form" novalidate>
+                <div class="field">
+                  <label for="titulo">Título</label>
+                  <input class="input" id="titulo" name="titulo" type="text" placeholder="Corte de agua programado" required />
+                  <span class="field__error"></span>
+                </div>
+                <div class="field">
+                  <label for="tipoAnuncio">Categoría</label>
+                  <select class="select" id="tipoAnuncio" name="tipoAnuncio" required>
+                    <option value="">Selecciona</option>
+                    <option>General</option>
+                    <option>Mantenimiento</option>
+                    <option>Asamblea</option>
+                    <option>Seguridad</option>
+                  </select>
+                  <span class="field__error"></span>
+                </div>
+                <div class="field">
+                  <label for="cuerpo">Contenido</label>
+                  <textarea class="textarea" id="cuerpo" name="cuerpo" placeholder="Detalle del anuncio" required></textarea>
+                  <span class="field__error"></span>
+                </div>
+                <button class="btn btn--block" type="submit">Publicar</button>
+              </form>
+            </div>
+            <div class="card">
+              <h2 style="font-size:1.15rem;">Anuncios publicados</h2>
+              <ul class="list" id="anunciosList"></ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- PQRS -->
+        <section class="panel hidden" data-panel-content="pqrs">
+          <div class="card">
+            <div class="section-head"><h2>Solicitudes de residentes</h2></div>
+            <ul class="list" id="pqrsList"></ul>
+          </div>
+        </section>
+
+        <!-- Auditoría -->
+        <section class="panel hidden" data-panel-content="auditoria">
+          <div class="card">
+            <div class="section-head">
+              <h2>Historial de accesos del sistema</h2>
+              <select class="select" id="filtroResultado" style="max-width:200px;margin-left:auto;">
+                <option value="">Todos los eventos</option>
+                <option value="exitoso">Ingresos exitosos</option>
+                <option value="fallido">Intentos fallidos</option>
+                <option value="registro">Registros</option>
+                <option value="cierre">Cierres de sesión</option>
+              </select>
+            </div>
+            <div class="table-wrap">
+              <table class="table">
+                <thead><tr><th>Fecha</th><th>Usuario</th><th>Resultado</th><th>Detalle</th><th>Dispositivo</th></tr></thead>
+                <tbody id="auditoriaBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
