@@ -80,12 +80,12 @@ const UI = (() => {
     const checks = passwordChecks(value);
     const passed = Object.values(checks).filter(Boolean).length;
     const levels = [
-      { label: 'Muy débil', color: '#d63b3b', pct: 12 },
-      { label: 'Débil', color: '#d63b3b', pct: 28 },
-      { label: 'Aceptable', color: '#d98707', pct: 52 },
-      { label: 'Buena', color: '#2f9be0', pct: 76 },
-      { label: 'Fuerte', color: '#12a05c', pct: 90 },
-      { label: 'Muy fuerte', color: '#12a05c', pct: 100 }
+      { label: 'Muy débil', color: '#d73e4a', pct: 12 },
+      { label: 'Débil', color: '#d73e4a', pct: 28 },
+      { label: 'Aceptable', color: '#c87c08', pct: 52 },
+      { label: 'Buena', color: '#5c5cd6', pct: 76 },
+      { label: 'Fuerte', color: '#0da5a5', pct: 90 },
+      { label: 'Muy fuerte', color: '#0f9460', pct: 100 }
     ];
     return { checks, passed, ...levels[value ? passed : 0] };
   };
